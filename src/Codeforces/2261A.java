@@ -14,19 +14,33 @@ public class Main {
             int n = Integer.parseInt(br.readLine().trim());
             String s = br.readLine().trim();
 
-            int firstOne = -1;
-            int lastOne = -1;
+            int countOnes = 0;
+            int minVal = Integer.MAX_VALUE;
+            int maxVal = Integer.MIN_VALUE;
 
             for (int i = 0; i < n; i++) {
                 if (s.charAt(i) == '1') {
-                    if (firstOne == -1) {
-                        firstOne = i;
+                    int val = i + 1;
+                    countOnes++;
+                    if (val < minVal) {
+                        minVal = val;
                     }
-                    lastOne = i;
+                    if (val > maxVal) {
+                        maxVal = val;
+                    }
                 }
             }
 
-            out.append(lastOne - firstOne).append('\n');
+            int ans;
+            if (countOnes <= 1) {
+                ans = 0;
+            } else if (countOnes == 2) {
+                ans = 1;
+            } else {
+                ans = maxVal - minVal;
+            }
+
+            out.append(ans).append('\n');
         }
 
         System.out.print(out);
